@@ -1,0 +1,63 @@
+{
+  "name": "recallsync",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Stimulated-recall recording app with synchronized multi-video markers",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "npm run build && electron .",
+    "test": "vitest run && node scripts/session-store-smoke.cjs && node scripts/display-layout-smoke.cjs && node scripts/media-response-smoke.cjs && node scripts/focus-config-smoke.cjs",
+    "test:focus-expansion": "npm run build && electron scripts/focus-video-expansion-smoke.cjs",
+    "test:offset-preview": "npm run build && electron scripts/offset-preview-smoke.cjs",
+    "test:video-seek": "electron scripts/video-seek-smoke.cjs",
+    "test:recording-format": "electron scripts/media-recorder-format-smoke.cjs",
+    "test:watch": "vitest",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3",
+    "typescript": "7.0.2",
+    "vite": "8.2.0",
+    "vitest": "4.1.10"
+  },
+  "build": {
+    "appId": "jp.ac.recallsync",
+    "productName": "RecallSync",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "target": ["dmg", "zip"],
+      "extendInfo": {
+        "NSCameraUsageDescription": "刺激回想セッションの映像を録画するためにカメラを使用します。",
+        "NSMicrophoneUsageDescription": "刺激回想セッションの音声を録音するためにマイクを使用します。"
+      }
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": ["nsis", "portable"]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": ["AppImage"]
+    }
+  }
+}
