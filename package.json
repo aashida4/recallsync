@@ -3,6 +3,7 @@
   "version": "0.1.1",
   "private": true,
   "description": "Stimulated-recall recording app with synchronized multi-video markers",
+  "license": "Apache-2.0",
   "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
